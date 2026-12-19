@@ -1,5 +1,7 @@
 # Conciliador de extrato em Python
 
+[![testes](https://github.com/ARGENTUM21/conciliador-extrato-python/actions/workflows/testes.yml/badge.svg)](https://github.com/ARGENTUM21/conciliador-extrato-python/actions/workflows/testes.yml)
+
 Compara o **extrato** (CSV) com a sua **planilha de controle** (CSV) e mostra,
 lançamento a lançamento, o que bate e o que não bate:
 

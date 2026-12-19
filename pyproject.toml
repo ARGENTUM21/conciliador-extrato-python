@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "conciliador-extrato-python"
+version = "1.0.0"
+description = "Concilia extrato em CSV com planilha de controle em CSV: conciliados, divergências de valor e lançamentos só de um lado"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+conciliador-extrato = "conciliador:main"
+
+[tool.setuptools]
+py-modules = ["conciliador"]

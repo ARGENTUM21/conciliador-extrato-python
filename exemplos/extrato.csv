@@ -1,0 +1,7 @@
+data;descricao;valor;tipo
+02/01/2026;Salário mensal;5.000,00;crédito
+05/01/2026;PIX Mercado Livre;189,90;débito
+10/01/2026;Conta de energia elétrica;245,30;débito
+12/01/2026;Tarifa manutenção de conta;29,90;débito
+15/01/2026;Assinatura streaming;-39,90;
+32/01/2026;Exemplo de linha inválida;-10,00;

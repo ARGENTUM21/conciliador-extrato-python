@@ -44,7 +44,7 @@ class TestParseValor(unittest.TestCase):
         self.assertEqual(parse_valor("(45,90)"), Decimal("-45.90"))
 
     def test_ponto_de_milhar_sem_centavos(self):
-        self.assertEqual(parse_valor("1.234"), Decimal("1234"))
+        self.assertEqual(parse_valor("1.234"), Decimal(1234))
         self.assertEqual(parse_valor("1.234.567,89"), Decimal("1234567.89"))
 
     def test_ponto_decimal(self):
@@ -55,9 +55,8 @@ class TestParseValor(unittest.TestCase):
 
     def test_invalido_levanta_value_error(self):
         for texto in ("", "abc", "R$", "1,2,3"):
-            with self.subTest(texto=texto):
-                with self.assertRaises(ValueError):
-                    parse_valor(texto)
+            with self.subTest(texto=texto), self.assertRaises(ValueError):
+                parse_valor(texto)
 
 
 class TestParseData(unittest.TestCase):
@@ -72,9 +71,8 @@ class TestParseData(unittest.TestCase):
 
     def test_invalida_levanta_value_error(self):
         for texto in ("", "32/01/2026", "ontem"):
-            with self.subTest(texto=texto):
-                with self.assertRaises(ValueError):
-                    parse_data(texto)
+            with self.subTest(texto=texto), self.assertRaises(ValueError):
+                parse_data(texto)
 
 
 class TestNormalizacaoESimilaridade(unittest.TestCase):
@@ -247,7 +245,7 @@ class TestRelatorioECsv(unittest.TestCase):
     def test_formatar_moeda(self):
         self.assertEqual(formatar_moeda(Decimal("1234.56")), "R$ 1.234,56")
         self.assertEqual(formatar_moeda(Decimal("-45.90")), "-R$ 45,90")
-        self.assertEqual(formatar_moeda(Decimal("0")), "R$ 0,00")
+        self.assertEqual(formatar_moeda(Decimal(0)), "R$ 0,00")
 
     def test_relatorio_tem_secoes_e_totais(self):
         relatorio = gerar_relatorio(self.resultado_exemplo())

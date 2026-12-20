@@ -36,16 +36,16 @@ __all__ = [
     "Lancamento",
     "Par",
     "Resultado",
-    "parse_valor",
-    "parse_data",
-    "normalizar_descricao",
-    "similaridade_descricoes",
-    "ler_csv",
     "conciliar",
-    "gerar_relatorio",
     "escrever_csv",
     "formatar_moeda",
+    "gerar_relatorio",
+    "ler_csv",
     "main",
+    "normalizar_descricao",
+    "parse_data",
+    "parse_valor",
+    "similaridade_descricoes",
 ]
 
 # Similaridade mínima para considerar divergência de valor: descrições
@@ -456,7 +456,7 @@ def conciliar(
         mesmo_valor=False,
     )
 
-    ordenar = lambda itens: sorted(itens, key=lambda item: (item.data, item.descricao))  # noqa: E731
+    ordenar = lambda itens: sorted(itens, key=lambda item: (item.data, item.descricao))
     return Resultado(
         conciliados=conciliados,
         divergencias=divergencias,
@@ -489,8 +489,8 @@ def formatar_moeda(valor: Decimal) -> str:
 
 def _totais(lancamentos: list[Lancamento]) -> tuple[Decimal, Decimal, Decimal]:
     """(créditos, débitos, saldo) de uma lista de lançamentos."""
-    creditos = sum((i.valor for i in lancamentos if i.valor > 0), Decimal("0"))
-    debitos = sum((i.valor for i in lancamentos if i.valor < 0), Decimal("0"))
+    creditos = sum((i.valor for i in lancamentos if i.valor > 0), Decimal(0))
+    debitos = sum((i.valor for i in lancamentos if i.valor < 0), Decimal(0))
     return creditos, debitos, creditos + debitos
 
 
@@ -520,7 +520,7 @@ def gerar_relatorio(resultado: Resultado) -> str:
     cred_ext, deb_ext, saldo_ext = _totais(resultado.todos_extrato)
     cred_con, deb_con, saldo_con = _totais(resultado.todos_controle)
     total_conciliado = sum(
-        (par.extrato.valor for par in resultado.conciliados), Decimal("0")
+        (par.extrato.valor for par in resultado.conciliados), Decimal(0)
     )
 
     linhas = [

@@ -1,6 +1,8 @@
 # Conciliador de extrato em Python
 
-[![testes](https://github.com/ARGENTUM21/conciliador-extrato-python/actions/workflows/testes.yml/badge.svg)](https://github.com/ARGENTUM21/conciliador-extrato-python/actions/workflows/testes.yml)
+![Conciliador de Extrato](docs/capa.svg)
+
+[![testes](https://github.com/ARGENTUM21/conciliador-extrato-python/actions/workflows/testes.yml/badge.svg)](https://github.com/ARGENTUM21/conciliador-extrato-python/actions/workflows/testes.yml) ![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green) ![testes](https://img.shields.io/badge/testes-32%20testes-brightgreen)
 
 Compara o **extrato** (CSV) com a sua **planilha de controle** (CSV) e mostra,
 lançamento a lançamento, o que bate e o que não bate:
